@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PYQ Portal – Kumaun University</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="brand-icon">📚</div>
+      <div>
+        <div class="brand-name">KU PYQ Portal</div>
+        <div class="brand-sub">Kumaun University</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')" class="nav-link active" id="nav-home">Home</a>
+      <a href="#" onclick="showPage('papers')" class="nav-link" id="nav-papers">Browse Papers</a>
+      <a href="#" onclick="showPage('admin-login')" class="nav-link admin-btn" id="nav-admin">Admin</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HOME PAGE ============ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🎓 Kumaun University — Previous Year Questions</div>
+      <h1 class="hero-title">Ace Your Exams<br><span class="gradient-text">Study Smarter</span></h1>
+      <p class="hero-desc">Access previous year question papers for all courses — UG, PG, MBA, and Diploma programmes. Free for all KU students.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('papers')">Browse Papers →</button>
+        <div class="hero-stat-row">
+          <div class="hero-stat"><span id="stat-papers">0</span><small>Papers</small></div>
+          <div class="hero-stat"><span id="stat-courses">0</span><small>Courses</small></div>
+          <div class="hero-stat"><span id="stat-years">0</span><small>Years</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card fc1">📄 B.A. / B.COM / B.SC</div>
+      <div class="floating-card fc2">🎓 MA / MSC / MBA</div>
+      <div class="floating-card fc3">🔬 Pharmacy • Biotech</div>
+    </div>
+  </section>
+
+  <!-- QUICK FILTERS -->
+  <section class="quick-section">
+    <div class="container">
+      <h2 class="section-title">Browse by Programme</h2>
+      <div class="quick-filters">
+        <div class="filter-card" onclick="quickFilter('UG')">
+          <div class="filter-icon">🎓</div>
+          <div class="filter-label">Under Graduate</div>
+          <div class="filter-sub">B.A, B.COM, B.SC, BBA, BCA…</div>
+        </div>
+        <div class="filter-card" onclick="quickFilter('PG')">
+          <div class="filter-icon">📘</div>
+          <div class="filter-label">Post Graduate</div>
+          <div class="filter-sub">MA, MSC, M.COM, M.Lib…</div>
+        </div>
+        <div class="filter-card" onclick="quickFilter('MBA')">
+          <div class="filter-icon">📈</div>
+          <div class="filter-label">MBA</div>
+          <div class="filter-sub">MBA, Executive MBA, Tourism…</div>
+        </div>
+        <div class="filter-card" onclick="quickFilter('PGD')">
+          <div class="filter-icon">📜</div>
+          <div class="filter-label">PG Diploma</div>
+          <div class="filter-sub">Journalism, Cyber Security, Yoga…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section class="quick-section" style="background:var(--bg)">
+    <div class="container">
+      <h2 class="section-title">Departments</h2>
+      <div class="dept-grid">
+        <div class="dept-card" onclick="showPage('papers')">
+          <div class="dept-icon">🏛️</div>
+          <div class="dept-name">Main Campus</div>
+          <div class="dept-count">Arts • Science • Commerce • Law</div>
+        </div>
+        <div class="dept-card" onclick="showPage('papers')">
+          <div class="dept-icon">🔬</div>
+          <div class="dept-name">Dept. of Bio-Technology</div>
+          <div class="dept-count">Bhimtal (Nainital)</div>
+        </div>
+        <div class="dept-card" onclick="showPage('papers')">
+          <div class="dept-icon">💼</div>
+          <div class="dept-name">Dept. of Management Studies</div>
+          <div class="dept-count">Bhimtal (Nainital)</div>
+        </div>
+        <div class="dept-card" onclick="showPage('papers')">
+          <div class="dept-icon">💊</div>
+          <div class="dept-name">Dept. of Pharmaceutical Sciences</div>
+          <div class="dept-count">Bhimtal (Nainital)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENTLY ADDED -->
+  <section class="recent-section">
+    <div class="container">
+      <h2 class="section-title">Recently Added</h2>
+      <div class="papers-grid" id="recent-papers-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ BROWSE PAGE ============ -->
+<div id="page-papers" class="page">
+  <div class="container" style="padding-top:2rem;padding-bottom:3rem">
+    <h2 class="section-title">Browse All Papers</h2>
+    <div class="search-filter-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search course name, code, department…" oninput="filterPapers()">
+      </div>
+      <select id="filter-type" onchange="filterPapers()" class="filter-select">
+        <option value="">All Types</option>
+        <option value="UG">Under Graduate (UG)</option>
+        <option value="PG">Post Graduate (PG)</option>
+        <option value="MBA">MBA</option>
+        <option value="PGD">PG Diploma / Diploma</option>
+      </select>
+      <select id="filter-dept" onchange="filterPapers()" class="filter-select">
+        <option value="">All Departments</option>
+        <option>Main Campus</option>
+        <option>Dept. of Bio-Technology, Bhimtal</option>
+        <option>Dept. of Management Studies, Bhimtal</option>
+        <option>Dept. of Pharmaceutical Sciences, Bhimtal</option>
+      </select>
+      <select id="filter-course" onchange="filterPapers()" class="filter-select" style="min-width:200px">
+        <option value="">All Courses</option>
+      </select>
+      <select id="filter-year" onchange="filterPapers()" class="filter-select">
+        <option value="">All Years</option>
+        <option>2025</option><option>2024</option><option>2023</option><option>2022</option>
+        <option>2021</option><option>2020</option><option>2019</option>
+      </select>
+    </div>
+    <div class="papers-grid" id="browse-papers-grid"></div>
+    <div class="empty-state" id="browse-empty" style="display:none">
+      <div style="font-size:3rem">📭</div>
+      <div>No papers found. Try different filters or check back later.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN LOGIN ============ -->
+<div id="page-admin-login" class="page">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-icon">🔐</div>
+      <h2>Admin Login</h2>
+      <p class="auth-sub">Authorized KU staff only</p>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="admin-user" placeholder="admin" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="admin-pass" placeholder="••••••••" class="form-input">
+      </div>
+      <div class="error-msg" id="login-error"></div>
+      <button class="btn-primary full-width" onclick="adminLogin()">Login to Admin Panel</button>
+      <p class="hint-text">Default: admin / admin123</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<div id="page-admin" class="page">
+  <div class="container" style="padding-top:2rem;padding-bottom:3rem">
+    <div class="admin-header">
+      <div>
+        <h2 class="section-title" style="margin:0">Admin Dashboard</h2>
+        <p style="color:var(--text-muted);margin:0.3rem 0 0">Kumaun University PYQ Management</p>
+      </div>
+      <button class="btn-danger" onclick="adminLogout()">Logout</button>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat-card"><div class="stat-num" id="admin-total">0</div><div class="stat-label">Total Papers</div></div>
+      <div class="stat-card"><div class="stat-num" id="admin-this-month">0</div><div class="stat-label">Added This Month</div></div>
+      <div class="stat-card"><div class="stat-num" id="admin-courses">0</div><div class="stat-label">Courses Covered</div></div>
+    </div>
+
+    <!-- UPLOAD FORM -->
+    <div class="admin-card">
+      <h3 class="card-title">➕ Upload New Paper</h3>
+      <div class="upload-form">
+        <div class="form-group">
+          <label>Select Course *</label>
+          <select id="up-course" class="form-input" style="width:100%">
+            <option value="">-- Select Course --</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Exam Year *</label>
+            <select id="up-year" class="form-input">
+              <option value="">Select Year</option>
+              <option>2025</option><option>2024</option><option>2023</option><option>2022</option>
+              <option>2021</option><option>2020</option><option>2019</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Exam Type</label>
+            <select id="up-exam" class="form-input">
+              <option>End Semester</option>
+              <option>Mid Semester</option>
+              <option>Internal Assessment</option>
+              <option>Supplementary / Back</option>
+              <option>Annual Exam</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Upload PDF *</label>
+          <div class="file-drop-zone" id="drop-zone" onclick="document.getElementById('pdf-file').click()"
+               ondragover="dragOver(event)" ondrop="dropFile(event)" ondragleave="dragLeave(event)">
+            <div class="drop-icon">📂</div>
+            <div class="drop-text">Click to choose PDF or drag & drop here</div>
+            <div class="drop-sub" id="drop-sub">Max 20MB • PDF only</div>
+            <input type="file" id="pdf-file" accept=".pdf" style="display:none" onchange="fileSelected(this)">
+          </div>
+        </div>
+        <div class="upload-success" id="upload-success" style="display:none">✅ Paper uploaded successfully!</div>
+        <div class="error-msg" id="upload-error"></div>
+        <button class="btn-primary" onclick="uploadPaper()">Upload Paper</button>
+      </div>
+    </div>
+
+    <!-- MANAGE TABLE -->
+    <div class="admin-card">
+      <div class="admin-table-header">
+        <h3 class="card-title" style="margin:0">📋 Manage Papers</h3>
+        <input type="text" id="admin-search" placeholder="Search…" class="form-input" style="width:220px" oninput="renderAdminTable()">
+      </div>
+      <div class="table-wrap">
+        <table class="papers-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Course</th><th>Type</th><th>Year</th><th>Exam</th><th>Uploaded</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="admin-empty" style="display:none">
+        <div style="font-size:2.5rem">📭</div>
+        <div>No papers uploaded yet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PDF MODAL -->
+<div class="modal-overlay" id="pdf-modal" onclick="closePDFModal(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="modal-title">Paper Viewer</div>
+        <div class="modal-sub" id="modal-sub"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-outline" onclick="downloadPDF()">⬇ Download</button>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    <div class="pdf-viewer-wrap">
+      <iframe id="pdf-iframe" src="" frameborder="0"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal" onclick="closeEditModal(event)">
+  <div class="modal-box" style="max-width:520px">
+    <div class="modal-head">
+      <div class="modal-title">Edit Paper</div>
+      <button class="modal-close" onclick="document.getElementById('edit-modal').classList.remove('active')">✕</button>
+    </div>
+    <div style="padding:1.5rem">
+      <div class="form-group">
+        <label>Course</label>
+        <select id="edit-course" class="form-input" style="width:100%"><option value="">Loading…</option></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Year</label>
+          <select id="edit-year" class="form-input">
+            <option>2025</option><option>2024</option><option>2023</option><option>2022</option>
+            <option>2021</option><option>2020</option><option>2019</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Exam Type</label>
+          <select id="edit-exam" class="form-input">
+            <option>End Semester</option><option>Mid Semester</option>
+            <option>Internal Assessment</option><option>Supplementary / Back</option><option>Annual Exam</option>
+          </select>
+        </div>
+      </div>
+      <input type="hidden" id="edit-id">
+      <button class="btn-primary full-width" onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
